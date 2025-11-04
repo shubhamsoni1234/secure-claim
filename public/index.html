@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureClaim - Insurance Claim Portal</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link
+    href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+    rel="stylesheet"
+  />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #0d47a1;
+      --secondary: #34a853;
+      --danger: #ea4335;
+      --warning: #fbbc05;
+      --light: #f8f9fa;
+      --dark: #202124;
+      --gray: #5f6368;
+      --border: #dadce0;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f5f7fa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 2px;
+    }
+    .logo i {
+      font-size: 1.8rem;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--gray);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover,
+    nav a.active {
+      color: var(--primary);
+    }
+    .user-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .btn {
+      padding: 8px 18px;
+      border-radius: 5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: none;
+      font-size: 1rem;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.08);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    }
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: white;
+    }
+    /* Hero Section With Background Image */
+    .hero {
+      background: linear-gradient(140deg, rgba(26, 115, 232, 0.85) 0%, rgba(13, 71, 161, 0.75) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%231a73e8"/><path d="M0 0L100 100M100 0L0 100" stroke="%230d47a1" stroke-width="2"/></svg>');
+      position: relative;
+      color: white;
+      padding: 70px 0 80px;
+      text-align: center;
+      min-height: 360px;
+    }
+    .hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 2.7rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+      text-shadow: 0 2px 15px rgba(0, 0, 0, 0.24);
+    }
+    .hero p {
+      font-size: 1.23rem;
+      max-width: 690px;
+      margin: 0 auto 32px;
+      text-shadow: 0 2px 8px rgba(0, 0,  0, 0.1);
+    }
+    .hero .btn {
+      font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(26, 115, 232, 0.13);
+    }
+    /* Quick Dashboard Actions */
+    .quick-actions {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      margin: 35px 0 0 0;
+    }
+    .quick-action {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 28px rgba(26, 115, 232, 0.07);
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      padding: 22px 26px;
+      min-width: 135px;
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+    .quick-action:hover {
+      transform: translateY(-5px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(26, 115, 232, 0.16);
+    }
+    .quick-action i {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+    .quick-action span {
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+    /* Dashboard Section */
+    .dashboard {
+      padding: 44px 0 24px;
+    }
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 35px;
+      color: var(--dark);
+      font-weight: 600;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 25px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(26, 115, 232, 0.11);
+      padding: 29px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 14px 34px rgba(26, 115, 232, 0.16);
+    }
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 13px;
+      font-size: 1.5rem;
+    }
+    .card-icon.primary {
+      background-color: rgba(26, 115, 232, 0.09);
+      color: var(--primary);
+    }
+    .card-icon.success {
+      background-color: rgba(52, 168, 83, 0.09);
+      color: var(--secondary);
+    }
+    .card-icon.warning {
+      background-color: rgba(251, 188, 5, 0.09);
+      color: var(--warning);
+    }
+    .card-icon.danger {
+      background-color: rgba(234, 67, 53, 0.09);
+      color: var(--danger);
+    }
+    .card h3 {
+      font-size: 1.23rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .card p {
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 2.7rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-top: 7px;
+      margin-bottom: 0;
+      letter-spacing: 2px;
+      transition: color 0.2s;
+    }
+    /* Claims Section */
+    .claims-section {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.08);
+      padding: 28px;
+      margin-bottom: 38px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th,
+    td {
+      padding: 14px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-weight: 600;
+      color: var(--gray);
+      background-color: #f1f4fb;
+    }
+    .status {
+      display: inline-block;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    .status.pending {
+      background-color: rgba(251, 188, 5, 0.16);
+      color: var(--warning);
+    }
+    .status.approved {
+      background-color: rgba(52, 168, 83, 0.16);
+      color: var(--secondary);
+    }
+    .status.denied {
+      background-color: rgba(234, 67, 53, 0.13);
+      color: var(--danger);
+    }
+    .status.in-review {
+      background-color: rgba(26, 115, 232, 0.14);
+      color: var(--primary);
+    }
+    /* Forms */
+    .form-section {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.09);
+      padding: 34px;
+      margin-bottom: 40px;
+    }
+    .form-group {
+      margin-bottom: 19px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: border 0.24s;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .file-upload {
+      border: 2px dashed var(--border);
+      border-radius: 4px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: border 0.3s;
+      background: #f5f7fa;
+    }
+    .file-upload:hover {
+      border-color: var(--primary);
+      background: #eaf1fd;
+    }
+    .file-upload i {
+      font-size: 2rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+    }
+    .file-upload.success {
+      border-color: var(--secondary);
+      background: #eafded;
+      color: var(--secondary);
+    }
+    /* Footer */
+    footer {
+      background-color: var(--dark);
+      color: white;
+      padding: 52px 0 20px;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 38px;
+      margin-bottom: 40px;
+    }
+    .footer-column h3 {
+      font-size: 1.16rem;
+      margin-bottom: 18px;
+      color: white;
+    }
+    .footer-column ul {
+      list-style: none;
+    }
+    .footer-column ul li {
+      margin-bottom: 8px;
+    }
+    .footer-column a {
+      color: #bdc1c6;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-column a:hover {
+      color: white;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      color: #bdc1c6;
+      font-size: 0.9rem;
+    }
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.47);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background-color: white;
+      border-radius: 10px;
+      width: 92%;
+      max-width: 520px;
+      padding: 34px;
+      position: relative;
+    }
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 21px;
+      font-size: 1.46rem;
+      cursor: pointer;
+      color: var(--gray);
+    }
+    .search-bar {
+      margin-bottom: 15px;
+      text-align: right;
+    }
+    .search-bar input {
+      padding: 8px 12px;
+      width: 250px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      right: 34px;
+      background-color: var(--primary);
+      color: white;
+      padding: 17px 30px;
+      border-radius: 30px;
+      font-size: 1.03rem;
+      box-shadow: 0 4px 26px rgba(26, 115, 232, 0.17);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.5s;
+      z-index: 2025;
+    }
+    #toast.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    body.dark-theme {
+      background-color: #121212;
+      color: #f1f1f1;
+    }
+    body.dark-theme .card,
+    body.dark-theme .claims-section,
+    body.dark-theme .form-section {
+      background-color: #1e1e1e;
+    }
+    body.dark-theme header,
+    body.dark-theme footer {
+      background-color: #000;
+    }
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .container {
+        max-width: 96vw;
+      }
+      .footer-content {
+        gap: 15px;
+      }
+    }
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 14px;
+      }
+      nav ul {
+        gap: 13px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .section-title {
+        font-size: 1.4rem;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .quick-actions {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .modal-content {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <i class="fas fa-shield-alt"></i>
+          <span>SecureClaim</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">My Claims</a></li>
+            <li><a href="#">Documents</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </nav>
+        <div class="user-actions">
+          <span>John Doe</span>
+          <button class="btn btn-outline">Logout</button>
+          <button id="darkModeToggle" class="btn btn-outline">
+            Dark Mode
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Insurance Claims Made Simple</h1>
+      <p>
+        File, track, and manage your insurance claims all in one place with our
+        easy-to-use portal.
+      </p>
+      <button class="btn btn-primary" id="newClaimBtn">File a New Claim</button>
+      <div class="quick-actions">
+        <div
+          class="quick-action"
+          title="File a Claim"
+          id="actionFileClaim"
+        >
+          <i class="fas fa-file-medical"></i>
+          <span>File Claim</span>
+        </div>
+        <div class="quick-action" title="Claim History">
+          <i class="fas fa-history"></i>
+          <span>Claim History</span>
+        </div>
+        <div class="quick-action" title="Support">
+          <i class="fas fa-headset"></i>
+          <span>Support Desk</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="dashboard container">
+    <h2 class="section-title">Claim Dashboard</h2>
+    <div class="cards" data-aos="zoom-in">
+      <div class="card">
+        <div class="card-icon primary">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <h3>Total Claims</h3>
+        <p>All claims you've submitted</p>
+        <h2 id="totalClaimsCount">0</h2>
+      </div>
+      <div class="card">
+        <div class="card-icon success">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <h3>Approved</h3>
+        <p>Claims that have been approved</p>
+        <h2 id="approvedClaimsCount">0</h2>
+      </div>
+      <div class="card">
+        <div class="card-icon warning">
+          <i class="fas fa-clock"></i>
+        </div>
+        <h3>Pending</h3>
+        <p>Claims awaiting review</p>
+        <h2 id="pendingClaimsCount">0</h2>
+      </div>
+      <div class="card">
+        <div class="card-icon danger">
+          <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <h3>Requires Attention</h3>
+        <p>Claims needing additional info</p>
+        <h2 id="attentionClaimsCount">0</h2>
+      </div>
+    </div>
+    <div style="max-width: 600px; margin: 0 auto">
+      <canvas id="claimsChart"></canvas>
+    </div>
+
+    <div class="claims-section">
+      <div class="section-header">
+        <h2 class="section-title">Recent Claims</h2>
+        <button class="btn btn-outline">View All</button>
+      </div>
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by Claim ID or Type..."
+        />
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Claim ID</th>
+            <th>Type</th>
+            <th>Date Submitted</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CL-2023-0456</td>
+            <td>Auto</td>
+            <td>Oct 12, 2023</td>
+            <td>$2,450</td>
+            <td><span class="status approved">Approved</span></td>
+          </tr>
+          <tr>
+            <td>CL-2023-0455</td>
+            <td>Home</td>
+            <td>Oct 5, 2023</td>
+            <td>$5,780</td>
+            <td><span class="status in-review">In Review</span></td>
+          </tr>
+          <tr>
+            <td>CL-2023-0454</td>
+            <td>Health</td>
+            <td>Sep 28, 2023</td>
+            <td>$1,230</td>
+            <td><span class="status pending">Pending</span></td>
+          </tr>
+          <tr>
+            <td>CL-2023-0453</td>
+            <td>Auto</td>
+            <td>Sep 15, 2023</td>
+            <td>$3,150</td>
+            <td><span class="status approved">Approved</span></td>
+          </tr>
+          <tr>
+            <td>CL-2023-0452</td>
+            <td>Home</td>
+            <td>Sep 3, 2023</td>
+            <td>$4,200</td>
+            <td><span class="status denied">Denied</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- New Claim Form -->
+  <section class="form-section container" id="claimForm" style="display: none">
+    <h2 class="section-title">File a New Claim</h2>
+    <form id="newClaimForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="claimType">Claim Type</label>
+          <select id="claimType" required>
+            <option value="">Select Claim Type</option>
+            <option value="auto">Auto</option>
+            <option value="home">Home</option>
+            <option value="health">Health</option>
+            <option value="life">Life</option>
+            <option value="travel">Travel</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="policyNumber">Policy Number</label>
+          <input
+            type="text"
+            id="policyNumber"
+            required
+            pattern="[A-Za-z0-9]{5,}"
+            title="Policy number must be at least 5 characters long"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="incidentDate">Incident Date</label>
+          <input
+            type="date"
+            id="incidentDate"
+            required
+            max="2025-11-02"
+          />
+        </div>
+        <div class="form-group">
+          <label for="claimAmount">Claim Amount ($)</label>
+          <input
+            type="number"
+            id="claimAmount"
+            min="1"
+            step="0.01"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="incidentDescription">Incident Description</label>
+        <textarea
+          id="incidentDescription"
+          rows="5"
+          required
+          minlength="15"
+          placeholder="Please provide a detailed description of the incident (at least 15 characters)"
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Upload Supporting Documents</label>
+        <div class="file-upload" id="fileUploadArea">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <p>Click to upload or drag and drop</p>
+          <p>PDF, JPG, PNG up to 10MB</p>
+          <input type="file" id="fileInput" style="display:none;" accept=".pdf,.jpg,.jpeg,.png" multiple>
+        </div>
+        <span
+          id="fileNameDisplay"
+          style="font-size: 0.97rem; color: var(--gray); margin-top: 8px; display: block"
+        ></span>
+      </div>
+
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary">Submit Claim</button>
+        <button type="button" class="btn btn-outline" id="cancelClaimBtn">
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>SecureClaim</h3>
+          <p>
+            Making insurance claims simple, fast, and transparent for all our
+            customers.
+          </p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">My Claims</a></li>
+            <li><a href="#">Documents</a></li>
+            <li><a href="#">Support</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><i class="fas fa-phone"></i> 1-800-CLAIM-NOW</li>
+            <li><i class="fas fa-envelope"></i> support@secureclaim.com</li>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Insurance Ave, Suite 500</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Policies</h3>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2023 SecureClaim Insurance. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Success Modal -->
+  <!-- Success Modal -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <div style="text-align: center; padding: 20px;">
+      <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--secondary); margin-bottom: 20px;"></i>
+      <h2>Claim Submitted Successfully!</h2>
+      <p>Your claim has been received and is being processed.</p>
+      <button class="btn btn-primary" id="modalOkBtn" style="margin-top: 20px;">OK</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Toast Notification -->
+  <div id="toast">Document uploaded successfully!</div>
+
+  <script>
+    // Global variable to track if chart has been initialized
+    let claimsChart = null;
+    
+    // Animated Counter Function
+    function animateValue(id, start, end, duration) {
+      let range = end - start;
+      let current = start;
+      let increment = end > start ? 1 : -1;
+      let stepTime = Math.abs(Math.floor(duration / range));
+      let obj = document.getElementById(id);
+      let timer = setInterval(function () {
+        current += increment;
+        obj.innerText = current;
+        if (current == end) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    // Initialize counters and chart on page load
+    document.addEventListener("DOMContentLoaded", function () {
+      animateValue("totalClaimsCount", 0, 12, 800);
+      animateValue("approvedClaimsCount", 0, 8, 900);
+      animateValue("pendingClaimsCount", 0, 3, 950);
+      animateValue("attentionClaimsCount", 0, 1, 500);
+
+      // Initialize Chart only if it doesn't exist
+      if (!claimsChart) {
+        const ctx = document.getElementById("claimsChart").getContext("2d");
+        claimsChart = new Chart(ctx, {
+          type: "pie",
+          data: {
+            labels: ["Approved", "Pending", "In Review", "Denied"],
+            datasets: [
+              {
+                data: [8, 3, 2, 1],
+                backgroundColor: [
+                  "#34a853",
+                  "#fbbc05",
+                  "#1a73e8",
+                  "#ea4335",
+                ],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom" },
+              title: {
+                display: true,
+                text: "Claim Status Overview",
+              },
+            },
+          },
+        });
+      }
+    });
+
+    // Toggle new claim form display
+    function showClaimForm() {
+      document.getElementById("claimForm").style.display = "block";
+      document.querySelector(".dashboard").style.display = "none";
+      window.scrollTo({
+        top: document.getElementById("claimForm").offsetTop - 100,
+        behavior: "smooth",
+      });
+    }
+    function hideClaimForm() {
+  const claimForm = document.getElementById("claimForm");
+  const dashboard = document.querySelector(".dashboard");
+  
+  if (claimForm) claimForm.style.display = "none";
+  if (dashboard) dashboard.style.display = "block";
+  
+  // Reset form
+  document.getElementById("newClaimForm").reset();
+  document.getElementById("fileNameDisplay").textContent = "";
+  
+  console.log("📝 Form hidden, dashboard shown");
+}
+    document.getElementById("newClaimBtn").addEventListener("click", showClaimForm);
+    document
+      .getElementById("cancelClaimBtn")
+      .addEventListener("click", hideClaimForm);
+    document
+      .getElementById("actionFileClaim")
+      .addEventListener("click", showClaimForm);
+
+    // Form submission handler - UPDATED (removed user field)
+    // Form submission handler - UPDATED WITH FILE UPLOAD
+
+
+    // Form submission handler - DEBUGGED VERSION
+document
+  .getElementById("newClaimForm")
+  .addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    console.log("🔄 Form submission started...");
+
+    // Basic form validation
+    const formElements = e.target.elements;
+    let isValid = true;
+    
+    for (let i = 0; i < formElements.length; i++) {
+      const element = formElements[i];
+      if (element.hasAttribute('required') && !element.value && element.type !== 'file') {
+        element.style.borderColor = 'var(--danger)';
+        isValid = false;
+      } else {
+        element.style.borderColor = '';
+      }
+    }
+    
+    if (!isValid) {
+      showToast("Please fill in all required fields");
+      return;
+    }
+
+    // Create FormData to handle file uploads
+    const formData = new FormData();
+    
+    // Append all form fields
+    formData.append('type', document.getElementById("claimType").value);
+    formData.append('policyNumber', document.getElementById("policyNumber").value);
+    formData.append('incidentDate', document.getElementById("incidentDate").value);
+    formData.append('amount', document.getElementById("claimAmount").value);
+    formData.append('description', document.getElementById("incidentDescription").value);
+    formData.append('claimId', 'CLM' + Date.now());
+
+    // Append uploaded files if any
+    const fileInput = document.getElementById('fileInput');
+    if (fileInput.files.length > 0) {
+      for (let i = 0; i < fileInput.files.length; i++) {
+        formData.append('attachments', fileInput.files[i]);
+      }
+    }
+
+    try {
+      console.log("📤 Sending data to backend...");
+      
+      // Send to backend with FormData
+      const res = await fetch("http://localhost:3000/api/claims", {
+        method: "POST",
+        body: formData,
+      });
+
+      console.log("✅ Backend response status:", res.status);
+      
+      const data = await res.json();
+      
+      if (res.ok) {
+        console.log("✅ Claim submitted successfully:", data);
+        showToast("✅ Claim submitted successfully!");
+        
+        // DEBUG: Check if modal elements exist
+        console.log("🔍 Modal element:", document.getElementById("successModal"));
+        console.log("🔍 Dashboard element:", document.querySelector(".dashboard"));
+        
+        // Show success modal
+        hideClaimForm();
+        document.getElementById("successModal").style.display = "flex";
+        
+        console.log("🎉 Success modal should be visible now");
+        
+      } else {
+        console.error("❌ Backend error:", data);
+        showToast("❌ Failed to submit claim: " + (data.error || data.message || "Unknown error"));
+      }
+    } catch (err) {
+      console.error("❌ Network error:", err);
+      showToast("⚠️ Cannot connect to backend server!");
+    }
+});
+   
+    // Modal controls
+    // Modal controls - Make sure these are at the bottom of your script
+document.getElementById("closeModal")?.addEventListener("click", function () {
+  document.getElementById("successModal").style.display = "none";
+});
+
+document.getElementById("modalOkBtn")?.addEventListener("click", function () {
+  document.getElementById("successModal").style.display = "none";
+});
+
+    // File upload interaction
+    const fileUploadArea = document.getElementById("fileUploadArea");
+    const fileInput = document.getElementById("fileInput");
+    const fileNameDisplay = document.getElementById("fileNameDisplay");
+    fileUploadArea.addEventListener("click", function () {
+      fileInput.click();
+    });
+    fileUploadArea.addEventListener("dragover", function (e) {
+      e.preventDefault();
+      fileUploadArea.classList.add("success");
+    });
+    fileUploadArea.addEventListener("dragleave", function (e) {
+      e.preventDefault();
+      fileUploadArea.classList.remove("success");
+    });
+    fileUploadArea.addEventListener("drop", function (e) {
+      e.preventDefault();
+      let files = e.dataTransfer.files;
+      if (files.length > 0) {
+        fileInput.files = files;
+        handleFileUpload(files[0]);
+      }
+      fileUploadArea.classList.remove("success");
+    });
+    fileInput.addEventListener("change", function (e) {
+      if (this.files.length > 0) handleFileUpload(this.files[0]);
+    });
+
+    function handleFileUpload(file) {
+      if (file.size > 10485760) {
+        showToast("File too large (max 10MB)");
+        fileInput.value = "";
+        fileNameDisplay.textContent = "";
+        return;
+      }
+      fileNameDisplay.textContent = "Selected: " + file.name;
+      showToast("Document uploaded successfully!");
+    }
+
+    // Dark mode toggle
+    document
+      .getElementById("darkModeToggle")
+      .addEventListener("click", function () {
+        document.body.classList.toggle("dark-theme");
+        // Update button text
+        this.textContent = document.body.classList.contains("dark-theme") 
+          ? "Light Mode" 
+          : "Dark Mode";
+    });
+
+    // Search filtering in recent claims table
+    document
+      .getElementById("searchInput")
+      .addEventListener("keyup", function () {
+        let filter = this.value.toLowerCase();
+        let rows = document.querySelectorAll("tbody tr");
+        rows.forEach((row) => {
+          let text = row.innerText.toLowerCase();
+          row.style.display = text.includes(filter) ? "" : "none";
+        });
+    });
+
+    // Toast notification helper function
+    function showToast(msg) {
+      var toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.className = "show";
+      setTimeout(function () {
+        toast.className = toast.className.replace("show", "");
+      }, 2100);
+    }
+
+    // Initialize AOS animation library
+    if (typeof AOS !== 'undefined') {
+      AOS.init();
+    }
+  </script>
+</body>
+</html>
